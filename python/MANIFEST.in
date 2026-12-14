@@ -1,0 +1,4 @@
+include README.md
+include CHANGELOG.md
+include LICENSE
+include src/models_dev_retirement_dates/models-dev-retirement-dates.json

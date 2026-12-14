@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "models-dev-retirement-dates"
+version = "0.1.0"
+description = "When each AI model stops answering, keyed <provider>/<model> the way models.dev addresses a model. 153 keys with the vendor page and the sentence on it that states the date, including 86 models that catalogue still marks live."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "CC0-1.0" }
+authors = [{ name = "referencesource.org" }]
+keywords = ["models-dev", "model-deprecation", "model-retirement", "deprecation-date", "end-of-life", "llm", "openai", "azure-openai", "bedrock", "model-lifecycle", "ai-models", "reference-data", "provenance", "opencode"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://referencesource.org/ai-model-deprecation-and-retirement/"
+"The records behind it" = "https://referencesource.org/ai-model-deprecation-and-retirement/"
+"Source and issues" = "https://github.com/joelp22-maker/models-dev-retirement-dates"
+
+[project.scripts]
+models-dev-retirement-dates = "models_dev_retirement_dates.__main__:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+models_dev_retirement_dates = ["models-dev-retirement-dates.json"]

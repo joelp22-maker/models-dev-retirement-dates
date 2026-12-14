@@ -1,0 +1,15 @@
+{
+  "name": "models-dev-retirement-dates",
+  "version": "0.1.0",
+  "description": "When each AI model stops answering, keyed <provider>/<model> the way models.dev addresses a model. 153 keys with the vendor page and the sentence on it that states the date, including 86 models that catalogue still marks live.",
+  "main": "index.js",
+  "bin": { "models-dev-retirement-dates": "cli.js" },
+  "files": ["index.js", "cli.js", "models-dev-retirement-dates.json", "README.md", "CHANGELOG.md", "LICENSE"],
+  "scripts": { "test": "node test.js" },
+  "keywords": ["models-dev", "model-deprecation", "model-retirement", "deprecation-date", "end-of-life", "llm", "openai", "azure-openai", "bedrock", "model-lifecycle", "ai-models", "reference-data", "provenance", "opencode"],
+  "homepage": "https://referencesource.org/ai-model-deprecation-and-retirement/",
+  "repository": { "type": "git", "url": "git+https://github.com/joelp22-maker/models-dev-retirement-dates.git" },
+  "bugs": { "url": "https://github.com/joelp22-maker/models-dev-retirement-dates/issues" },
+  "license": "CC0-1.0",
+  "engines": { "node": ">=14" }
+}
