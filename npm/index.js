@@ -92,5 +92,5 @@ module.exports = {
   counts: DATA.counts,
   keySpace: DATA.key_space,
   sourceOfDates: DATA.source_of_dates,
-  version: '0.1.0',
+  version: '0.1.1',
 };

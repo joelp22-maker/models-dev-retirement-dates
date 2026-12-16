@@ -64,12 +64,22 @@ off within N days**, **later** and **no record held**. On the command line
 | `retirement_date` | ISO date the model stops answering, from the vendor's page |
 | `retirement_date_as_printed` | the same date the way the vendor printed it |
 | `models_dev_status` | that catalogue's own status for the key |
-| `lifecycle_status` | the provider's own word: Deprecated, Legacy, Retired, GA |
+| `lifecycle_status` | the provider's own word — Deprecated, Legacy, GA, Preview — until the retirement date has passed, and `Retired` after it |
+| `lifecycle_status_as_printed` | the provider's word as the page printed it, whatever the date has since done to it |
+| `model_version` | which version of the model the date is for, on a key that stands for several |
+| `versions` | every version of the model we hold a date for, newest first, each with its own date and quote; present only on such a key |
+| `retirement_date_note` | why no single date is given, where the versions cannot be ordered or the newest one has no date here |
 | `deprecation_announced` | when the provider announced it, where the page says |
 | `replacement_model` | the provider's named replacement |
 | `provider`, `models_dev_provider` | whose page the date was read from, and that catalogue's id for the platform |
 | `source_url`, `source_quote` | the page, and the sentence on it that states the date |
 | `record_url` | our record, re-checked on a schedule |
+
+A key like `azure/gpt-chat-latest` stands for more than one version of a model: Microsoft
+publishes a retirement date per version, and the five versions of that one retire between
+November 2026 and February 2027. The date on such a key is the **newest** version's, with
+`model_version` saying which and `versions` listing the rest. Read `versions` rather than the
+top-level date if you pin a version.
 
 ## Only within a platform
 

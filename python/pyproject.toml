@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "models-dev-retirement-dates"
-version = "0.1.0"
+version = "0.1.1"
 description = "When each AI model stops answering, keyed <provider>/<model> the way models.dev addresses a model. 153 keys with the vendor page and the sentence on it that states the date, including 86 models that catalogue still marks live."
 readme = "README.md"
 requires-python = ">=3.8"
