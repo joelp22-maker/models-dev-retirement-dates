@@ -13,12 +13,18 @@ still marks live where the provider has already announced the shutdown.
 A key is written only where the record's provider is the platform that key
 belongs to. A reseller that lists the same model id retires it on its own
 schedule, and no page behind this file says when.
+
+``lifecycle_status`` is worked out when you ask, not when this file was built:
+it is the provider's own word until ``retirement_date`` has passed and
+``Retired`` after it, as of ``as_of`` (today in UTC unless you name a day). The
+provider's word as printed stays in ``lifecycle_status_as_printed``.
 """
+import copy as _copy
 import datetime as _dt
 import json as _json
 import os as _os
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 __all__ = ["retirement", "has", "keys", "all_models", "check", "undeclared",
            "deprecated", "MODELS", "COUNTS", "KEY_SPACE"]
 
@@ -45,13 +51,35 @@ def _canonical(key):
     return _LOWER.get(s.lower())
 
 
-def retirement(key):
-    """One model's retirement, or None if no record is held for that key."""
+def _today():
+    return _dt.datetime.now(_dt.timezone.utc).date().isoformat()
+
+
+def _status(row, as_of):
+    """The provider's word until the date has passed; "Retired" after it."""
+    date = row.get("retirement_date")
+    if date and date < as_of:
+        return "Retired"
+    return row.get("lifecycle_status_as_printed")
+
+
+def retirement(key, as_of=None):
+    """One model's retirement, or None if no record is held for that key.
+
+    ``lifecycle_status`` is worked out for ``as_of`` (today, UTC, by default),
+    for the key and for every row in ``versions``; ``status_as_of`` says which
+    day it was worked out for.
+    """
     k = _canonical(key)
     if k is None:
         return None
+    as_of = as_of or _today()
     out = {"key": k}
-    out.update(MODELS[k])
+    out.update(_copy.deepcopy(MODELS[k]))
+    out["lifecycle_status"] = _status(out, as_of)
+    for v in out.get("versions") or []:
+        v["lifecycle_status"] = _status(v, as_of)
+    out["status_as_of"] = as_of
     return out
 
 
@@ -63,8 +91,9 @@ def keys():
     return list(MODELS)
 
 
-def all_models():
-    return [retirement(k) for k in MODELS]
+def all_models(as_of=None):
+    as_of = as_of or _today()
+    return [retirement(k, as_of) for k in MODELS]
 
 
 def _days(from_iso, to_iso):
@@ -75,14 +104,21 @@ def _days(from_iso, to_iso):
 
 def check(model_keys, as_of=None, within_days=90):
     """The models you call, answered: which are already switched off, which go
-    within ``within_days`` days, and which no record covers."""
-    as_of = as_of or _dt.date.today().isoformat()
+    within ``within_days`` days, which are later, which we hold with no date
+    (``no_single_date``), and which no record covers (``unknown``)."""
+    as_of = as_of or _today()
     out = {"as_of": as_of, "within_days": within_days,
-           "retired": [], "retiring": [], "later": [], "unknown": []}
+           "retired": [], "retiring": [], "later": [], "no_single_date": [],
+           "unknown": []}
     for key in model_keys or []:
-        r = retirement(key)
+        r = retirement(key, as_of)
         if r is None:
             out["unknown"].append(str(key))
+            continue
+        if r.get("retirement_date") is None:
+            row = {"asked": str(key), "days_left": None}
+            row.update(r)
+            out["no_single_date"].append(row)
             continue
         left = _days(as_of, r["retirement_date"])
         row = {"asked": str(key), "days_left": left}
@@ -98,12 +134,14 @@ def check(model_keys, as_of=None, within_days=90):
     return out
 
 
-def undeclared():
+def undeclared(as_of=None):
     """Models models.dev still marks live or beta while the provider has set a
     retirement date: the rows a reader of that catalogue alone cannot see."""
-    return [r for r in all_models() if r["models_dev_status"] != "deprecated"]
+    return [r for r in all_models(as_of)
+            if r["models_dev_status"] != "deprecated"]
 
 
-def deprecated():
+def deprecated(as_of=None):
     """Models models.dev marks deprecated, which it cannot date."""
-    return [r for r in all_models() if r["models_dev_status"] == "deprecated"]
+    return [r for r in all_models(as_of)
+            if r["models_dev_status"] == "deprecated"]

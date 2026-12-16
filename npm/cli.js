@@ -18,7 +18,14 @@ Example:
 
 function line(r) {
   const parts = [`${r.key}  ${r.retirement_date}`];
-  if (r.lifecycle_status) parts[0] += `  (${r.lifecycle_status} on the provider's page)`;
+  // The status is worked out from the date, so it is not always the word on
+  // the provider's page any more: say which is which when they differ.
+  if (r.lifecycle_status) {
+    const printed = r.lifecycle_status_as_printed;
+    parts[0] += printed && printed !== r.lifecycle_status
+      ? `  (${r.lifecycle_status}; the provider's page says ${printed})`
+      : `  (${r.lifecycle_status})`;
+  }
   parts.push(`    models.dev status: ${r.models_dev_status || 'no status'}`);
   if (r.replacement_model) parts.push(`    replacement: ${r.replacement_model}`);
   parts.push(`    ${r.provider}: ${r.source_url}`);

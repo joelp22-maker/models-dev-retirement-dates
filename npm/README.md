@@ -103,6 +103,10 @@ guessed.
 A sister package keys the same dates the way litellm names models:
 [`model-retirement-dates`](https://www.npmjs.com/package/model-retirement-dates).
 
+The same table to load rather than install, with a row per key and the three
+groups split out, is on Hugging Face:
+[`referencesource/models-dev-retirement-dates`](https://huggingface.co/datasets/referencesource/models-dev-retirement-dates).
+
 ## Licence
 
 CC0-1.0. The data is published by [referencesource.org](https://referencesource.org/),

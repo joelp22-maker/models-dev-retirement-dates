@@ -45,6 +45,49 @@ def test_an_undeclared_row_is_not_marked_deprecated():
         assert r["models_dev_status"] == "deprecated", r["key"]
 
 
+def test_the_status_is_worked_out_on_the_day_it_is_asked():
+    """The point of 0.1.2: an installed copy must not age.
+
+    A row's `lifecycle_status` is the provider's word until the retirement date
+    has passed and `Retired` after it, decided when the caller asks and not
+    when the file was built. The provider's own word stays readable under
+    `lifecycle_status_as_printed`, and the data the package loads is not
+    changed by asking.
+    """
+    dated = [k for k in m.keys() if m.MODELS[k].get("retirement_date")]
+    assert dated, "no key carries a date"
+    for key in dated[:40]:
+        date = m.MODELS[key]["retirement_date"]
+        printed = m.MODELS[key].get("lifecycle_status_as_printed")
+        day_before = _day_before(date)
+        assert m.retirement(key, as_of=day_before)["lifecycle_status"] == printed
+        after = m.retirement(key, as_of="2099-01-01")
+        assert after["lifecycle_status"] == "Retired", key
+        assert after["lifecycle_status_as_printed"] == printed, key
+        assert after["status_as_of"] == "2099-01-01"
+        for v in after.get("versions") or []:
+            if v.get("retirement_date"):
+                assert v["lifecycle_status"] == "Retired", key
+
+
+def _day_before(iso):
+    import datetime
+    d = datetime.date(*(int(x) for x in iso.split("-")))
+    return (d - datetime.timedelta(days=1)).isoformat()
+
+
+def test_asking_does_not_change_the_data_the_package_holds():
+    key = [k for k in m.keys() if m.MODELS[k].get("versions")][0]
+    before = _copy_of(m.MODELS[key])
+    m.retirement(key, as_of="2099-01-01")
+    assert _copy_of(m.MODELS[key]) == before, key
+
+
+def _copy_of(row):
+    import json
+    return json.dumps(row, sort_keys=True)
+
+
 def test_check_groups_by_how_long_is_left():
     key = m.keys()[0]
     r = m.check([key, "no-such/model"], as_of="2026-12-14", within_days=30)

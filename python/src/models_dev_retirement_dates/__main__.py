@@ -22,7 +22,14 @@ Example:
 def _line(r):
     head = "%s  %s" % (r["key"], r["retirement_date"])
     if r.get("lifecycle_status"):
-        head += "  (%s)" % r["lifecycle_status"]
+        # The status is worked out from the date, so it is not always the word
+        # on the provider's page any more: say which is which when they differ.
+        printed = r.get("lifecycle_status_as_printed")
+        if printed and printed != r["lifecycle_status"]:
+            head += "  (%s; the provider's page says %s)" % (
+                r["lifecycle_status"], printed)
+        else:
+            head += "  (%s)" % r["lifecycle_status"]
     parts = [head]
     if r.get("replacement_model"):
         parts.append("    replacement: %s" % r["replacement_model"])

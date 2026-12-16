@@ -48,6 +48,34 @@ t('an undeclared row really is one models.dev does not mark deprecated', () => {
   }
 });
 
+t('the status is worked out on the day it is asked, not the day it was built', () => {
+  // The point of 0.1.2: an installed copy must not age. The status is the
+  // provider's word until the retirement date has passed and Retired after
+  // it, decided when the caller asks; asking must not change what the
+  // package holds.
+  const dated = d.keys().filter((k) => d.models[k].retirement_date);
+  assert.ok(dated.length > 0, 'no key carries a date');
+  for (const key of dated.slice(0, 40)) {
+    const raw = d.models[key];
+    const printed = raw.lifecycle_status_as_printed == null ? null : raw.lifecycle_status_as_printed;
+    const before = new Date(Date.parse(raw.retirement_date + 'T00:00:00Z') - 86400000)
+      .toISOString().slice(0, 10);
+    assert.strictEqual(d.retirement(key, { asOf: before }).lifecycle_status, printed, key);
+    const after = d.retirement(key, { asOf: '2099-01-01' });
+    assert.strictEqual(after.lifecycle_status, 'Retired', key);
+    assert.strictEqual(after.lifecycle_status_as_printed, printed, key);
+    assert.strictEqual(after.status_as_of, '2099-01-01');
+    for (const v of after.versions || []) {
+      if (v.retirement_date) assert.strictEqual(v.lifecycle_status, 'Retired', key);
+    }
+  }
+  const withVersions = d.keys().find((k) => d.models[k].versions);
+  const held = JSON.stringify(d.models[withVersions]);
+  d.retirement(withVersions, { asOf: '2099-01-01' });
+  assert.strictEqual(JSON.stringify(d.models[withVersions]), held,
+    'asking changed the data the package holds');
+});
+
 t('check groups by how long is left', () => {
   const key = d.keys()[0];
   const r = d.check([key, 'no-such/model'], { asOf: '2026-12-14', withinDays: 30 });
