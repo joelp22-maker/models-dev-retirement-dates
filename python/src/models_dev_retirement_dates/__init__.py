@@ -24,7 +24,7 @@ import datetime as _dt
 import json as _json
 import os as _os
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 __all__ = ["retirement", "has", "keys", "all_models", "check", "undeclared",
            "deprecated", "MODELS", "COUNTS", "KEY_SPACE"]
 

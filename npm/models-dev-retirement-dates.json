@@ -10,16 +10,16 @@
   "carrying_a_date_of_their_own": 0,
   "snapshot_taken": "2026-12-14T16:33:58Z"
  },
- "built": "2026-12-16",
+ "built": "2026-12-19",
  "counts": {
   "keys": 153,
   "keys_models_dev_marks_deprecated": 67,
   "keys_models_dev_marks_live_or_beta": 86,
   "keys_standing_for_several_versions": 6,
   "keys_with_no_single_date": 0,
-  "keys_retired_by_the_build_date": 0,
+  "keys_retired_by_the_build_date": 1,
   "models_dev_deprecated_models": 615,
-  "records_read": 1137
+  "records_read": 1147
  },
  "models": {
   "amazon-bedrock/anthropic.claude-opus-4-1-20250805-v1:0": {
@@ -1070,8 +1070,8 @@
    ]
   },
   "azure-cognitive-services/gpt-image-2": {
-   "retirement_date": "2027-10-21",
-   "retirement_date_as_printed": "2027-10-21",
+   "retirement_date": "2027-03-01",
+   "retirement_date_as_printed": "2027-03-01",
    "models_dev_status": null,
    "lifecycle_status": "GA",
    "lifecycle_status_as_printed": "GA",
@@ -1081,7 +1081,7 @@
    "models_dev_provider": "azure-cognitive-services",
    "model_id": "gpt-image-2",
    "source_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
-   "source_quote": "| gpt-image-2 | 2026-04-21 | GA | 2027-10-21 | \u2014 |",
+   "source_quote": "| gpt-image-2 | 2026-04-21 | GA | 2027-03-01 | \u2014 |",
    "record_url": "https://referencesource.org/ai-model-deprecation-and-retirement/gpt-image-2/"
   },
   "azure-cognitive-services/gpt-image-2.5-flare": {
@@ -2066,8 +2066,8 @@
    ]
   },
   "azure/gpt-image-2": {
-   "retirement_date": "2027-10-21",
-   "retirement_date_as_printed": "2027-10-21",
+   "retirement_date": "2027-03-01",
+   "retirement_date_as_printed": "2027-03-01",
    "models_dev_status": null,
    "lifecycle_status": "GA",
    "lifecycle_status_as_printed": "GA",
@@ -2077,7 +2077,7 @@
    "models_dev_provider": "azure",
    "model_id": "gpt-image-2",
    "source_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule",
-   "source_quote": "| gpt-image-2 | 2026-04-21 | GA | 2027-10-21 | \u2014 |",
+   "source_quote": "| gpt-image-2 | 2026-04-21 | GA | 2027-03-01 | \u2014 |",
    "record_url": "https://referencesource.org/ai-model-deprecation-and-retirement/gpt-image-2/"
   },
   "azure/gpt-image-2.5-flare": {
@@ -2465,8 +2465,8 @@
    "record_url": "https://referencesource.org/ai-model-deprecation-and-retirement/gemini-3-7-flash/"
   },
   "google/gemini-2.5-flash-preview-tts": {
-   "retirement_date": "2026-12-18",
-   "retirement_date_as_printed": "December 18, 2026",
+   "retirement_date": "2027-01-30",
+   "retirement_date_as_printed": "January 30, 2027",
    "models_dev_status": "deprecated",
    "lifecycle_status": "Deprecated",
    "lifecycle_status_as_printed": "Deprecated",
@@ -2476,12 +2476,12 @@
    "models_dev_provider": "google",
    "model_id": "gemini-2.5-flash-preview-tts",
    "source_url": "https://aistudio.google.com/docs/deprecations.md",
-   "source_quote": "* `gemini-2.5-flash-preview-tts` * May 20, 2025 * December 18, 2026 * `gemini-3.8-flash-tts` or `gemini-3.8-flash-lite-tts`",
+   "source_quote": "<tr> <th> `gemini-2.5-flash-preview-tts` </th> <th> May 20, 2025 </th> <th> January 30, 2027 </th> <th> `gemini-3.8-flash-tts` or `gemini-3.8-flash-lite-tts` </th> </tr>",
    "record_url": "https://referencesource.org/ai-model-deprecation-and-retirement/gemini-2-5-flash-preview-tts/"
   },
   "google/gemini-2.5-pro-preview-tts": {
-   "retirement_date": "2026-12-18",
-   "retirement_date_as_printed": "December 18, 2026",
+   "retirement_date": "2027-01-30",
+   "retirement_date_as_printed": "January 30, 2027",
    "models_dev_status": "deprecated",
    "lifecycle_status": "Deprecated",
    "lifecycle_status_as_printed": "Deprecated",
@@ -2491,12 +2491,12 @@
    "models_dev_provider": "google",
    "model_id": "gemini-2.5-pro-preview-tts",
    "source_url": "https://aistudio.google.com/docs/deprecations.md",
-   "source_quote": "* `gemini-2.5-pro-preview-tts` * May 20, 2025 * December 18, 2026 * `gemini-3.8-flash-tts` or `gemini-3.8-flash-lite-tts`",
+   "source_quote": "<tr> <td> `gemini-2.5-pro-preview-tts` </td> <td> May 20, 2025 </td> <td> January 30, 2027 </td> <td> `gemini-3.8-flash-tts` or `gemini-3.8-flash-lite-tts` </td> </tr>",
    "record_url": "https://referencesource.org/ai-model-deprecation-and-retirement/gemini-2-5-pro-preview-tts/"
   },
   "google/gemini-3.1-flash-tts-preview": {
-   "retirement_date": "2026-12-18",
-   "retirement_date_as_printed": "December 18, 2026",
+   "retirement_date": "2027-01-30",
+   "retirement_date_as_printed": "January 30, 2027",
    "models_dev_status": "deprecated",
    "lifecycle_status": "Deprecated",
    "lifecycle_status_as_printed": "Deprecated",
@@ -2506,7 +2506,7 @@
    "models_dev_provider": "google",
    "model_id": "gemini-3.1-flash-tts-preview",
    "source_url": "https://aistudio.google.com/docs/deprecations.md",
-   "source_quote": "* `gemini-3.1-flash-tts-preview` * February 26, 2026 * December 18, 2026 * `gemini-3.8-flash-tts` or `gemini-3.8-flash-lite-tts`",
+   "source_quote": "<tr> <th> `gemini-3.1-flash-tts-preview` </th> <th> February 26, 2026 </th> <th> January 30, 2027 </th> <th> `gemini-3.8-flash-tts` or `gemini-3.8-flash-lite-tts` </th> </tr>",
    "record_url": "https://referencesource.org/ai-model-deprecation-and-retirement/gemini-3-1-flash-tts-preview/"
   },
   "mistral/codestral-2508": {
@@ -2551,7 +2551,7 @@
    "models_dev_provider": "openai",
    "model_id": "gpt-4o",
    "source_url": "https://developers.openai.com/api/docs/deprecations.md",
-   "source_quote": "| **Jan 14, 2027** | GPT-4o (`gpt-4o-2024-08-06`, `gpt-4o-2024-11-20`) | Deprecated | `gpt-6-luna` | Oct 14, 2026 |",
+   "source_quote": "| **Jan 14, 2027** | <a id=\"2026-10-14-gpt-4-series-model-deprecations\"></a>`gpt-4o`, `gpt-4o-2024-08-06`, `gpt-4o-2024-11-20` | Deprecated | `gpt-6-luna` | Oct 14, 2026 |",
    "record_url": "https://referencesource.org/ai-model-deprecation-and-retirement/gpt-4o/"
   },
   "openai/gpt-4o-2024-08-06": {
@@ -2566,7 +2566,7 @@
    "models_dev_provider": "openai",
    "model_id": "gpt-4o-2024-08-06",
    "source_url": "https://developers.openai.com/api/docs/deprecations.md",
-   "source_quote": "| **Jan 14, 2027** | GPT-4o (`gpt-4o-2024-08-06`, `gpt-4o-2024-11-20`) | Deprecated | `gpt-6-luna` | Oct 14, 2026 |",
+   "source_quote": "| **Jan 14, 2027** | <a id=\"2026-10-14-gpt-4-series-model-deprecations\"></a>`gpt-4o`, `gpt-4o-2024-08-06`, `gpt-4o-2024-11-20` | Deprecated | `gpt-6-luna` | Oct 14, 2026 |",
    "record_url": "https://referencesource.org/ai-model-deprecation-and-retirement/gpt-4o-2024-08-06/"
   },
   "openai/gpt-4o-2024-11-20": {
@@ -2581,14 +2581,14 @@
    "models_dev_provider": "openai",
    "model_id": "gpt-4o-2024-11-20",
    "source_url": "https://developers.openai.com/api/docs/deprecations.md",
-   "source_quote": "| **Jan 14, 2027** | GPT-4o (`gpt-4o-2024-08-06`, `gpt-4o-2024-11-20`) | Deprecated | `gpt-6-luna` | Oct 14, 2026 |",
+   "source_quote": "| **Jan 14, 2027** | <a id=\"2026-10-14-gpt-4-series-model-deprecations\"></a>`gpt-4o`, `gpt-4o-2024-08-06`, `gpt-4o-2024-11-20` | Deprecated | `gpt-6-luna` | Oct 14, 2026 |",
    "record_url": "https://referencesource.org/ai-model-deprecation-and-retirement/gpt-4o-2024-11-20/"
   },
   "togetherai/reflection/Beam-1.0-501B-A23B": {
    "retirement_date": "2026-12-18",
    "retirement_date_as_printed": "2026-12-18",
    "models_dev_status": "deprecated",
-   "lifecycle_status": "Deprecated",
+   "lifecycle_status": "Retired",
    "lifecycle_status_as_printed": "Deprecated",
    "deprecation_announced": null,
    "replacement_model": "thinkingmachines/Inkling-2-Small",

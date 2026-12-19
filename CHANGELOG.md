@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.3 — 2026-12-19
+
+Data rebuilt from the records as they stand today. No code change.
+
+- `gpt-image-2` moved from 2027-10-21 to 2027-03-01 (Microsoft's row now prints
+  that date), and the three Google TTS preview keys from 18 December 2026 to
+  30 January 2027.
+- One key's printed status is now overtaken by its date; `retirement()` derives
+  `Retired` from the date on the day it is called, as it has since 0.1.2.
+- 153 keys, 1,147 lifecycle records read.
+
 ## 0.1.2 — 2026-12-16
 
 **The lifecycle status is now worked out when you ask, not when the file was

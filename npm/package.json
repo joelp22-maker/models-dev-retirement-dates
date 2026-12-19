@@ -1,6 +1,6 @@
 {
   "name": "models-dev-retirement-dates",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "When each AI model stops answering, keyed <provider>/<model> the way models.dev addresses a model. 153 keys with the vendor page and the sentence on it that states the date, including 86 models that catalogue still marks live.",
   "main": "index.js",
   "bin": { "models-dev-retirement-dates": "cli.js" },
