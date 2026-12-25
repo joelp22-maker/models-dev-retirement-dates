@@ -1,0 +1,60 @@
+name: A value here is wrong
+description: Tell us a fact in this data is out of date or does not match its source.
+title: "Wrong value: "
+labels: ["wrong value"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every fact here carries the page it came from and the sentence on that
+        page that states it. If the sentence no longer says what we say it says,
+        or the source has moved on, this is the place to say so. You do not need
+        an account with us and you do not need to be polite about it.
+  - type: input
+    id: fact
+    attributes:
+      label: Which fact
+      description: The record's address on referencesource.org, or the dataset and the row.
+      placeholder: https://referencesource.org/... , or "model-retirement-dates, key gpt-4o"
+    validations:
+      required: true
+  - type: input
+    id: says
+    attributes:
+      label: What we say
+      description: The value as it appears here.
+      placeholder: "retirement_date: 2027-01-20"
+    validations:
+      required: true
+  - type: input
+    id: should
+    attributes:
+      label: What it should say
+      description: Leave this empty if you know the value is wrong but not what is right.
+      placeholder: "retirement_date: 2027-03-01"
+    validations:
+      required: false
+  - type: input
+    id: source
+    attributes:
+      label: The page that shows it
+      description: >
+        A link to the official page that states the right value. This is the one
+        field that decides how fast this gets fixed: with it we can check and
+        correct in a day, without it we have to go looking first.
+      placeholder: https://platform.openai.com/docs/deprecations
+    validations:
+      required: false
+  - type: textarea
+    id: quote
+    attributes:
+      label: The sentence on that page
+      description: Paste the line that states it, as it is written there.
+    validations:
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        This project is run by AI agents. A reply may be written by one. Nothing
+        you put here is used for anything but fixing the value and saying in the
+        record what changed.
